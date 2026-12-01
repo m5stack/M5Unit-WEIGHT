@@ -19,6 +19,7 @@ on:
       - 'examples/UnitUnified/**.c'
       - '.github/workflows/platformio-build-check.yml'
       - 'platformio.ini'
+      - 'boards/**'
   pull_request:
     paths:
       - 'src/**.cpp'
@@ -32,6 +33,7 @@ on:
       - 'examples/UnitUnified/**.c'
       - '.github/workflows/platformio-build-check.yml'
       - 'platformio.ini'
+      - 'boards/**'
   workflow_dispatch:
 
 defaults:
