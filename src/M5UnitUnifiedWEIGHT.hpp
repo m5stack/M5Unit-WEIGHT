@@ -15,6 +15,7 @@
 
 #include "unit/unit_WeightI2C.hpp"
 #include "unit/unit_MiniScales.hpp"
+#include "unit/unit_Weight.hpp"
 
 /*!
   @namespace m5
