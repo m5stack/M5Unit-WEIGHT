@@ -101,14 +101,15 @@ public:
       @brief Initialize the unit and apply the current configuration
       @return True if successful
       @note Resets the HX711 (power down and up), then blocks for up to 1 s waiting for the first conversion
-      (about 0.5 s; the HX711 holds DOUT high until the output settles)
-      @note A running periodic measurement is stopped and restarted with the configuration
+      (about 0.5 s measured; the datasheet gives 400 ms typ. settling at 10 SPS. The HX711 holds DOUT high until
+      the output settles)
+      @note A running periodic measurement is stopped, and started again only if config_t::start_periodic is true
       @warning Fails if the unit is not connected to GPIO directly (e.g. through PbHub)
      */
     virtual bool begin() override;
     /*!
       @brief Update the periodic measurement data
-      @param force If true, read without waiting for the interval (still waits for a finished conversion)
+      @param force If true, ignore the interval. Nothing is read if no conversion is ready (does not block)
      */
     virtual void update(const bool force = false) override;
 
@@ -123,7 +124,7 @@ public:
         return _cfg;
     }
     /*!
-      @brief Set the configuration
+      @brief Sets the configuration
       @param cfg Configuration to apply on begin
      */
     inline void config(const config_t& cfg)
@@ -205,12 +206,12 @@ public:
         return _gain;
     }
     /*!
-      @brief Set the gain
+      @brief Sets the gain
       @param gain Gain
       @param timeout_ms Time to wait for a finished conversion (ms)
       @return True if successful
       @note The HX711 takes the gain from the number of pulses of a read, so this blocks until a conversion is
-      read (up to 100 ms at 10 SPS). That conversion is discarded
+      read and discards it: up to 100 ms at 10 SPS, or about 0.5 s right after power up or a gain change
       @note The next conversion comes about 0.5 s after the change, when the output has settled
      */
     bool writeGain(const weight::Gain gain, const uint32_t timeout_ms = 1000);
@@ -227,7 +228,7 @@ public:
         return _offset;
     }
     /*!
-      @brief Set the tare offset
+      @brief Sets the tare offset
       @param offset Offset (ADC count)
       @note Applies to the data measured from now on
      */
@@ -244,7 +245,7 @@ public:
         return _scale;
     }
     /*!
-      @brief Set the scale
+      @brief Sets the scale
       @param scale Counts per gram (1.0 returns the weight in ADC counts)
       @note Applies to the data measured from now on
       @note Depends on the load cell and the gain. Find it with calibrate()
@@ -254,18 +255,22 @@ public:
         _scale = scale;
     }
     /*!
-      @brief Set the tare offset to the average of the current readings
+      @brief Sets the tare offset to the average of the current readings
       @param times Number of conversions to average (10 SPS, so 10 takes about 1 s)
       @return True if successful
       @note Remove everything from the load cell except the container to tare
+      @note Blocks while reading. Also works during periodic measurement; the conversions read here are not
+      stored in the periodic measurement data
      */
     bool tare(const uint32_t times = 10);
     /*!
-      @brief Set the scale from a known weight
+      @brief Sets the scale from a known weight
       @param weight_g Weight on the load cell (g, greater than zero)
-      @param times Number of conversions to average
+      @param times Number of conversions to average (10 SPS, so 10 takes about 1 s)
       @return True if successful
       @note Call tare() with nothing on the load cell first, then place the known weight and call this
+      @note Blocks while reading. Also works during periodic measurement; the conversions read here are not
+      stored in the periodic measurement data
      */
     bool calibrate(const float weight_g, const uint32_t times = 10);
     ///@}
