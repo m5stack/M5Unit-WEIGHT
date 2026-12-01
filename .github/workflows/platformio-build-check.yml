@@ -59,6 +59,7 @@ jobs:
         unit:
           - UnitWeightI2C
           - UnitMiniScales
+          - UnitWeight
 
         board:
           - Core

@@ -63,6 +63,7 @@ jobs:
         unit:
           - UnitWeightI2C
           - UnitMiniScales
+          - UnitWeight
 
         board:
           - arduino_nesso_n1

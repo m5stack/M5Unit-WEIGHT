@@ -54,9 +54,10 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        # Both units are I2C units sharing the same register map (UnitMiniScales derives from UnitWeightI2C),
-        # but each example is built on every chip with the latest 5.x.
-        unit: [UnitWeightI2C, UnitMiniScales]
+        # UnitWeightI2C and UnitMiniScales are I2C units sharing the same register map (UnitMiniScales derives
+        # from UnitWeightI2C), and UnitWeight is a GPIO unit (HX711), but each example is built on every chip
+        # with the latest 5.x.
+        unit: [UnitWeightI2C, UnitMiniScales, UnitWeight]
         target: [esp32, esp32s3, esp32c3, esp32c5, esp32c6, esp32h2, esp32p4]
         idf: [v5.5.4]
         # idf boundaries: 5.1.7 = oldest legacy-driver (5.0.x dropped: M5GFX needs esp_mm added
