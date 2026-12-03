@@ -124,7 +124,7 @@ void calibrate()
     if (success) {
         calibrated = true;
     }
-    show_notice(success ? "CALIB" : "FAILED");
+    show_notice(!success ? "FAILED" : saved ? "CALIB" : "UNSAVED");
 }
 
 void clear_calibration()
@@ -134,7 +134,7 @@ void clear_calibration()
     calibrated = false;
     M5.Log.printf("Calibration cleared%s\n", erased ? "" : " (failed to erase the saved scale)");
     log_not_calibrated();
-    show_notice("CLEAR");
+    show_notice(erased ? "CLEAR" : "UNSAVED");
 }
 
 void handle_button()
@@ -191,7 +191,9 @@ void setup()
     float scale{1.0f};
     calibrated = load_scale(scale);
     unit.setScale(scale);
-    unit.tare();
+    if (!unit.tare()) {
+        M5_LOGW("Failed to tare: click BtnA to retry");
+    }
 
     M5_LOGI("M5UnitUnified initialized");
     M5_LOGI("%s", Units.debugInfo().c_str());
