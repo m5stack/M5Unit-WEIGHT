@@ -247,12 +247,13 @@ TEST_F(TestWeightI2C, Periodic)
 
         uint32_t cnt{4};
         while (unit->available() && cnt--) {
+            const auto& d = unit->oldest();
             if (m == Mode::Float) {
-                EXPECT_TRUE(std::isfinite(unit->weight()));
-                EXPECT_EQ(unit->iweight(), std::numeric_limits<int32_t>::min());
+                EXPECT_TRUE(std::isfinite(d.weight()));
+                EXPECT_EQ(d.iweight(), std::numeric_limits<int32_t>::min());
             } else {
-                EXPECT_FALSE(std::isfinite(unit->weight()));
-                EXPECT_NE(unit->iweight(), std::numeric_limits<int32_t>::min());
+                EXPECT_FALSE(std::isfinite(d.weight()));
+                EXPECT_NE(d.iweight(), std::numeric_limits<int32_t>::min());
             }
             unit->discard();
             EXPECT_FALSE(unit->empty());

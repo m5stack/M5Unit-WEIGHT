@@ -89,9 +89,7 @@ public:
     explicit UnitWeight(const uint8_t addr = DEFAULT_ADDRESS)
         : Component(addr), _data{new m5::container::CircularBuffer<weight::Data>(1)}
     {
-        auto ccfg        = component_config();
-        ccfg.stored_size = 8;
-        component_config(ccfg);
+        // stored_size is left at 1: raw() / weight() read the latest sample
     }
     //! @brief Destructor
     virtual ~UnitWeight()
