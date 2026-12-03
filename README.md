@@ -23,7 +23,7 @@ The unit has no MCU, so the tare offset and the scale (counts per gram) are held
 
 - [Unit WeightI2C & Datasheet](https://docs.m5stack.com/en/unit/Unit-Weight%20I2C)
 - [Unit MiniScales & Datasheet](https://docs.m5stack.com/en/unit/Unit-Mini%20Scales)
-- [Unit Weight & Datasheet](https://docs.m5stack.com/en/unit/weight)
+- [Unit Weight & Datasheet](https://docs.m5stack.com/en/products/sku/U030)
 
 ## Required Libraries
 - [M5UnitUnified](https://github.com/m5stack/M5UnitUnified)
@@ -44,7 +44,7 @@ See also [examples/UnitUnified](examples/UnitUnified)
 
 ### For ESP-IDF settings
 
-> **NOTE:** The ESP-IDF native build (`idf.py`) targets ESP-IDF **5.1 or later** (5.x and 6.x).
+> **NOTE:** The ESP-IDF native build (`idf.py`) targets ESP-IDF **5.1 or later** (5.x and 6.x). ESP32-P4 requires 5.3 or later, and ESP32-C5 requires 5.5 or later.
 
 Each example covers a single unit (or a fixed set of units for ViaPaHub), so the examples need no Kconfig choice. Build them directly:
 
