@@ -67,9 +67,9 @@ void update_led()
     const uint8_t b   = static_cast<uint8_t>((c & 0xFF) * level);
     static uint32_t last{0xFFFFFFFFU};  // Not a valid RGB, so the first call always writes
     const uint32_t rgb = (static_cast<uint32_t>(r) << 16) | (static_cast<uint32_t>(g) << 8) | b;
-    if (rgb != last) {  // Write only when the color changes
+    // Write only when the color changes; retried next time if the write fails
+    if (rgb != last && unit.writeLEDColor(r, g, b)) {
         last = rgb;
-        unit.writeLEDColor(r, g, b);
     }
 }
 
