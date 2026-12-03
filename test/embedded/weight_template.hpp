@@ -75,13 +75,19 @@ TEST_F(TestWeightI2C, CheckConfig)
     EXPECT_EQ(ema, 56);
     EXPECT_EQ(unit->interval(), 78);
     EXPECT_TRUE(unit->inPeriodic());
+    {
+        auto r = collect_periodic_measurements(unit.get(), 1);
+        EXPECT_FALSE(r.timed_out);
+        EXPECT_FALSE(unit->empty());
+        EXPECT_TRUE(std::isfinite(unit->weight()));  // Float mode sample
+    }
 
     // begin can be called again while measuring, and applies the new mode
     cfg.mode = Mode::Int;
     unit->config(cfg);
     EXPECT_TRUE(unit->begin());
+    EXPECT_TRUE(unit->empty());  // begin() drops the samples of the previous begin
     {
-        unit->flush();  // Drop samples measured in Float mode before checking Int mode
         auto r = collect_periodic_measurements(unit.get(), 1);
         EXPECT_FALSE(r.timed_out);
         EXPECT_FALSE(std::isfinite(unit->weight()));
