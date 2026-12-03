@@ -87,6 +87,12 @@ TEST_F(TestWeight, Gain)
 
     EXPECT_TRUE(unit->stopPeriodicMeasurement());
 
+    // Channel B (26 pulses) and out of range values are rejected
+    const auto prev = unit->gain();
+    EXPECT_FALSE(unit->writeGain(static_cast<Gain>(2)));
+    EXPECT_FALSE(unit->writeGain(static_cast<Gain>(0)));
+    EXPECT_EQ(unit->gain(), prev);
+
     for (auto&& g : gain_table) {
         EXPECT_TRUE(unit->writeGain(g));
         EXPECT_EQ(unit->gain(), g);
@@ -185,6 +191,7 @@ TEST_F(TestWeight, Calibration)
     EXPECT_FALSE(unit->calibrate(0.0f));
     EXPECT_FALSE(unit->calibrate(-100.0f));
     EXPECT_FALSE(unit->calibrate(100.0f, 0));
+    EXPECT_FALSE(unit->calibrate(1e-45f));  // The scale becomes zero or infinite
     EXPECT_FLOAT_EQ(unit->scale(), scale);
 
     // Also works during periodic measurement

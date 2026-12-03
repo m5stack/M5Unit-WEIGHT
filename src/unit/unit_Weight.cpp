@@ -8,6 +8,8 @@
   @brief Weight Unit (HX711) for M5UnitUnified
 */
 #include "unit_Weight.hpp"
+#include <cmath>
+
 #include <M5Utility.hpp>
 #if defined(ESP_PLATFORM)
 #include <freertos/FreeRTOS.h>
@@ -39,13 +41,9 @@ struct CriticalSection {
     }
 };
 #else
-struct CriticalSection {};
+struct CriticalSection {
+};
 #endif
-
-inline int32_t sign_extend24(const uint32_t v)
-{
-    return static_cast<int32_t>((v & 0x00800000U) ? (v | 0xFF000000U) : v);
-}
 
 }  // namespace
 
@@ -134,6 +132,10 @@ bool UnitWeight::measureSingleshot(weight::Data& data, const uint32_t timeout_ms
 
 bool UnitWeight::writeGain(const weight::Gain gain, const uint32_t timeout_ms)
 {
+    if (gain != Gain::A128 && gain != Gain::A64) {
+        M5_LIB_LOGE("Invalid gain %u", m5::stl::to_underlying(gain));
+        return false;
+    }
     // The pulses after the 24 data bits select the gain of the next conversion
     int32_t discard{};
     if (!wait_ready(timeout_ms) || !read_raw(discard, gain)) {
@@ -165,8 +167,8 @@ bool UnitWeight::calibrate(const float weight_g, const uint32_t times)
         return false;
     }
     const float s = static_cast<float>(avg - _offset) / weight_g;
-    if (s == 0.0f) {
-        M5_LIB_LOGE("No change from the tare offset");
+    if (s == 0.0f || !std::isfinite(s)) {
+        M5_LIB_LOGE("Invalid scale %f", s);
         return false;
     }
     _scale = s;
@@ -195,7 +197,11 @@ bool UnitWeight::powerUp(const uint32_t timeout_ms)
     // Reset to gain A128 on power up
     const auto gain = _gain;
     _gain           = Gain::A128;
-    return (gain == Gain::A128) ? true : writeGain(gain, timeout_ms);
+    if (gain != Gain::A128 && !writeGain(gain, timeout_ms)) {
+        M5_LIB_LOGE("Failed to restore the gain %u, stays A128", m5::stl::to_underlying(gain));
+        return false;
+    }
+    return true;
 }
 
 // --------------------------------
@@ -270,7 +276,7 @@ bool UnitWeight::read_raw(int32_t& raw, const weight::Gain next_gain)
         M5_LIB_LOGE("Failed to read");
         return false;
     }
-    raw = sign_extend24(v);
+    raw = m5::utility::unsigned_to_signed<24>(v);
     return true;
 }
 

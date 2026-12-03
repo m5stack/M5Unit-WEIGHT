@@ -290,6 +290,7 @@ public:
       @note The HX711 resets to gain A128 on power up, so a different gain is written again (blocks for up to
       timeout_ms)
       @note The first conversion comes about 0.5 s after power up, when the output has settled
+      @note If restoring the gain fails, the gain stays A128; call writeGain() again
      */
     bool powerUp(const uint32_t timeout_ms = 1000);
     ///@}
