@@ -166,7 +166,7 @@ bool UnitWeight::calibrate(const float weight_g, const uint32_t times)
     if (!read_average(avg, times)) {
         return false;
     }
-    const float s = static_cast<float>(avg - _offset) / weight_g;
+    const float s = static_cast<float>(static_cast<int64_t>(avg) - _offset) / weight_g;
     if (s == 0.0f || !std::isfinite(s)) {
         M5_LIB_LOGE("Invalid scale %f", s);
         return false;

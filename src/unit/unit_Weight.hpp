@@ -49,7 +49,8 @@ struct Data {
      */
     inline float weight() const
     {
-        return (scale != 0.0f) ? static_cast<float>(raw - offset) / scale : std::numeric_limits<float>::quiet_NaN();
+        return (scale != 0.0f) ? static_cast<float>(static_cast<int64_t>(raw) - offset) / scale
+                               : std::numeric_limits<float>::quiet_NaN();
     }
 };
 
