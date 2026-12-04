@@ -66,7 +66,7 @@ jobs:
           - UnitWeight
 
         board:
-          # Reduced from 23 to 9 boards: one per chip, plus the S3 boards with their own PSRAM / flash / USB build properties.
+          # Reduced from 24 to 10 boards: one per chip, plus the S3 boards with their own PSRAM / flash / USB build properties.
           # The other boards differ only in the variant header, so the library code compiles the same.
 #          - arduino_nesso_n1  # ESP32-C6: represented by m5stack_nano_c6
 #          - m5stack_atom  # ESP32: represented by m5stack_core
@@ -97,6 +97,7 @@ jobs:
           - m5stack_tab5
 #          - m5stack_timer_cam
 #          - m5stack_tough
+          - m5stack_toughc5
 #          - m5stack_unit_cam
 #          - m5stack_unit_cams3
 
