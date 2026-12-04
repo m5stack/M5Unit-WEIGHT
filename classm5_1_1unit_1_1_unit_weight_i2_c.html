@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">M5Unit-WEIGHT<span id="projectnumber">&#160;0.2.0 git rev:0752599</span>
+   <div id="projectname">M5Unit-WEIGHT<span id="projectnumber">&#160;0.3.0 git rev:5c86675</span>
    </div>
   </td>
  </tr>
@@ -151,13 +151,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a5dc1d23e9f95c6502e259f6a4bd0f445"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the configuration.  <br /></td></tr>
 <tr class="separator:a5dc1d23e9f95c6502e259f6a4bd0f445"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr><td colspan="2"><div class="groupHeader">Measurement data by periodic</div></td></tr>
-<tr><td colspan="2"><div class="groupText"><dl class="section warning"><dt>Warning</dt><dd>Float mode uses <code><a class="el" href="#af79480b6f74848970b9d549676d4c841" title="Oldest measured weight (float)">weight()</a></code>, Int mode uses <code><a class="el" href="#abdf1dde039f2368b0eff80cbce90774b" title="Oldest measured weight x100 (integer)">iweight()</a></code> </dd></dl>
+<tr><td colspan="2"><div class="groupText"><dl class="section warning"><dt>Warning</dt><dd>Float mode uses <code>weight()</code>, Int mode uses <code><a class="el" href="#abdf1dde039f2368b0eff80cbce90774b" title="Latest measured weight x100 (integer)">iweight()</a></code> </dd></dl>
 </div></td></tr>
 <tr class="memitem:af79480b6f74848970b9d549676d4c841" id="r_af79480b6f74848970b9d549676d4c841"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af79480b6f74848970b9d549676d4c841">weight</a> () const</td></tr>
-<tr class="memdesc:af79480b6f74848970b9d549676d4c841"><td class="mdescLeft">&#160;</td><td class="mdescRight">Oldest measured weight (float)  <br /></td></tr>
+<tr class="memdesc:af79480b6f74848970b9d549676d4c841"><td class="mdescLeft">&#160;</td><td class="mdescRight">Latest measured weight (float)  <br /></td></tr>
 <tr class="separator:af79480b6f74848970b9d549676d4c841"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abdf1dde039f2368b0eff80cbce90774b" id="r_abdf1dde039f2368b0eff80cbce90774b"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdf1dde039f2368b0eff80cbce90774b">iweight</a> () const</td></tr>
-<tr class="memdesc:abdf1dde039f2368b0eff80cbce90774b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Oldest measured weight x100 (integer)  <br /></td></tr>
+<tr class="memdesc:abdf1dde039f2368b0eff80cbce90774b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Latest measured weight x100 (integer)  <br /></td></tr>
 <tr class="separator:abdf1dde039f2368b0eff80cbce90774b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr><td colspan="2"><div class="groupHeader">Periodic measurement</div></td></tr>
 <tr class="memitem:a1341218c16752c4d524a1de6c22f7b3b" id="r_a1341218c16752c4d524a1de6c22f7b3b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1341218c16752c4d524a1de6c22f7b3b">startPeriodicMeasurement</a> (const <a class="el" href="unit___weight_i2_c_8hpp.html#a44681353062051b461eec522236fbd57">weighti2c::Mode</a> mode, const uint32_t interval=80)</td></tr>
@@ -473,9 +473,9 @@ A running periodic measurement is stopped and restarted with the configuration <
 </table>
 </div><div class="memdoc">
 
-<p>Oldest measured weight x100 (integer) </p>
+<p>Latest measured weight x100 (integer) </p>
 <dl class="section return"><dt>Returns</dt><dd>Weight x100, or INT32_MIN if no data or the data was measured in Float mode </dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Valid only when periodic measurement uses Int mode. Use <code><a class="el" href="#af79480b6f74848970b9d549676d4c841" title="Oldest measured weight (float)">weight()</a></code> for Float mode. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Valid only when periodic measurement uses Int mode. Use <code>weight()</code> for Float mode. </dd></dl>
 
 </div>
 </div>
@@ -816,9 +816,9 @@ Returns an error while periodic measurement is running </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p>Oldest measured weight (float) </p>
+<p>Latest measured weight (float) </p>
 <dl class="section return"><dt>Returns</dt><dd>Weight, or NaN if no data or the data was measured in Int mode </dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Valid only when periodic measurement uses Float mode. Use <code><a class="el" href="#abdf1dde039f2368b0eff80cbce90774b" title="Oldest measured weight x100 (integer)">iweight()</a></code> for Int mode. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Valid only when periodic measurement uses Float mode. Use <code><a class="el" href="#abdf1dde039f2368b0eff80cbce90774b" title="Latest measured weight x100 (integer)">iweight()</a></code> for Int mode. </dd></dl>
 
 </div>
 </div>

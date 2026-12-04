@@ -1,13 +1,13 @@
 var indexSectionsWithContent =
 {
-  0: "abcdefilmrsuw",
+  0: "abcdefgilmoprstuw~",
   1: "cdu",
-  2: "mu",
+  2: "muw",
   3: "mu",
-  4: "bceimrsuw",
-  5: "aeilmrs",
-  6: "m",
-  7: "fi",
+  4: "bcegimoprstuw~",
+  5: "aegilmors",
+  6: "gm",
+  7: "afi",
   8: "mw"
 };
 

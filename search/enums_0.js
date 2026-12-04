@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['mode_0',['Mode',['../unit___weight_i2_c_8hpp.html#a44681353062051b461eec522236fbd57',1,'m5::unit::weighti2c']]]
+  ['gain_0',['Gain',['../unit___weight_8hpp.html#a6187486e62366a61a84cdaf3183a0be3',1,'m5::unit::weight']]]
 ];

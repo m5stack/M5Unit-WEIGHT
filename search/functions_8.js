@@ -1,11 +1,12 @@
 var searchData=
 [
-  ['waspressed_0',['wasPressed',['../classm5_1_1unit_1_1_unit_mini_scales.html#aad2710b94a618bf50bc0177750e88b6e',1,'m5::unit::UnitMiniScales']]],
-  ['wasreleased_1',['wasReleased',['../classm5_1_1unit_1_1_unit_mini_scales.html#ae2ba9bbf62513f74a7854dcbdae6668e',1,'m5::unit::UnitMiniScales']]],
-  ['weight_2',['weight',['../structm5_1_1unit_1_1weighti2c_1_1_data.html#a94c8f1c80cbae8f159a92cbf76c7be5d',1,'m5::unit::weighti2c::Data::weight()'],['../classm5_1_1unit_1_1_unit_weight_i2_c.html#af79480b6f74848970b9d549676d4c841',1,'m5::unit::UnitWeightI2C::weight() const']]],
-  ['writeavgfilterlevel_3',['writeAvgFilterLevel',['../classm5_1_1unit_1_1_unit_weight_i2_c.html#a0ae3c9bc5199a5aa3692b6c2acc5ae81',1,'m5::unit::UnitWeightI2C']]],
-  ['writeemafilteralpha_4',['writeEmaFilterAlpha',['../classm5_1_1unit_1_1_unit_weight_i2_c.html#a74946a80d9786a1174b96e1f3718e138',1,'m5::unit::UnitWeightI2C']]],
-  ['writegap_5',['writeGap',['../classm5_1_1unit_1_1_unit_weight_i2_c.html#a54d01cb867449a8732dc3fd114e5938a',1,'m5::unit::UnitWeightI2C']]],
-  ['writeledcolor_6',['writeLEDColor',['../classm5_1_1unit_1_1_unit_mini_scales.html#ad262242886a450756d61a6be7658ace5',1,'m5::unit::UnitMiniScales::writeLEDColor(const uint32_t rgb32)'],['../classm5_1_1unit_1_1_unit_mini_scales.html#a47d63376e727f47c13f7028c383bd244',1,'m5::unit::UnitMiniScales::writeLEDColor(const uint16_t rgb16)'],['../classm5_1_1unit_1_1_unit_mini_scales.html#af09abdac129ad7517c572c42b6da0438',1,'m5::unit::UnitMiniScales::writeLEDColor(const uint8_t r, const uint8_t g, const uint8_t b)']]],
-  ['writeledcolor565_7',['writeLEDColor565',['../classm5_1_1unit_1_1_unit_mini_scales.html#ab4d5f6214c9a311fb51d34cc2b788b9a',1,'m5::unit::UnitMiniScales']]]
+  ['raw_0',['raw',['../classm5_1_1unit_1_1_unit_weight.html#a0d2baa95636b3924546c4491255f18ed',1,'m5::unit::UnitWeight']]],
+  ['readavgfilterlevel_1',['readAvgFilterLevel',['../classm5_1_1unit_1_1_unit_weight_i2_c.html#a5963e32cb27623d78c96e0e305aebf94',1,'m5::unit::UnitWeightI2C']]],
+  ['readbuttonstatus_2',['readButtonStatus',['../classm5_1_1unit_1_1_unit_mini_scales.html#a000e006c8256ac675fcaba447e30f26c',1,'m5::unit::UnitMiniScales']]],
+  ['reademafilteralpha_3',['readEmaFilterAlpha',['../classm5_1_1unit_1_1_unit_weight_i2_c.html#a4746d490ace6a56f8a6cedb1704ccceb',1,'m5::unit::UnitWeightI2C']]],
+  ['readgap_4',['readGap',['../classm5_1_1unit_1_1_unit_weight_i2_c.html#ae4b0b3b6d254165a2da6e6bf0603cf66',1,'m5::unit::UnitWeightI2C']]],
+  ['readi2caddress_5',['readI2CAddress',['../classm5_1_1unit_1_1_unit_weight_i2_c.html#acf2d3912d300825b0962ee2e9b7bb452',1,'m5::unit::UnitWeightI2C']]],
+  ['readledcolor_6',['readLEDColor',['../classm5_1_1unit_1_1_unit_mini_scales.html#a46a7f8e78bca2a29b135909c175bc441',1,'m5::unit::UnitMiniScales::readLEDColor(uint32_t &amp;rgb32)'],['../classm5_1_1unit_1_1_unit_mini_scales.html#a670c0c43f9c83e85889cba11429b10e3',1,'m5::unit::UnitMiniScales::readLEDColor(uint8_t &amp;r, uint8_t &amp;g, uint8_t &amp;b)']]],
+  ['readrawadc_7',['readRawADC',['../classm5_1_1unit_1_1_unit_weight_i2_c.html#a8adf1900d0e6c55f929d20c0697f6b4c',1,'m5::unit::UnitWeightI2C']]],
+  ['resetoffset_8',['resetOffset',['../classm5_1_1unit_1_1_unit_weight_i2_c.html#ad4f35a1b23ce69463e6019a5b31e276d',1,'m5::unit::UnitWeightI2C']]]
 ];
