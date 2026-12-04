@@ -101,7 +101,7 @@ public:
         : Component(addr), _data{new m5::container::CircularBuffer<weighti2c::Data>(1)}
     {
         auto ccfg  = component_config();
-        ccfg.clock = 100 * 1000U;
+        ccfg.clock = 400 * 1000U;
         component_config(ccfg);
     }
     virtual ~UnitWeightI2C()
@@ -145,22 +145,22 @@ public:
     ///@name Measurement data by periodic
     ///@{
     /*!
-      @brief Oldest measured weight (float)
+      @brief Latest measured weight (float)
       @return Weight, or NaN if no data or the data was measured in Int mode
       @warning Valid only when periodic measurement uses Float mode. Use `iweight()` for Int mode.
      */
     inline float weight() const
     {
-        return !empty() ? oldest().weight() : std::numeric_limits<float>::quiet_NaN();
+        return !empty() ? latest().weight() : std::numeric_limits<float>::quiet_NaN();
     }
     /*!
-      @brief Oldest measured weight x100 (integer)
+      @brief Latest measured weight x100 (integer)
       @return Weight x100, or INT32_MIN if no data or the data was measured in Float mode
       @warning Valid only when periodic measurement uses Int mode. Use `weight()` for Float mode.
      */
     inline int32_t iweight() const
     {
-        return !empty() ? oldest().iweight() : std::numeric_limits<int32_t>::min();
+        return !empty() ? latest().iweight() : std::numeric_limits<int32_t>::min();
     }
     ///@}
 

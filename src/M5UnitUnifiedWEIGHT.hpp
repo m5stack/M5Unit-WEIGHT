@@ -8,13 +8,17 @@
   @brief Main header of M5Unit-WEIGHT
 
   @mainpage M5Unit-WEIGHT
-  Library for Unit-WEIGHT using M5UnitUnified.
+  Library for weight units using M5UnitUnified.
+  - UnitWeightI2C (SKU:U180): Weight I2C unit
+  - UnitMiniScales (SKU:U177): Mini Scales unit (UnitWeightI2C with an RGB LED and a button)
+  - UnitWeight (SKU:U030): Weight unit (HX711, GPIO)
 */
 #ifndef M5_UNIT_UNIFIED_WEIGHT_HPP
 #define M5_UNIT_UNIFIED_WEIGHT_HPP
 
 #include "unit/unit_WeightI2C.hpp"
 #include "unit/unit_MiniScales.hpp"
+#include "unit/unit_Weight.hpp"
 
 /*!
   @namespace m5

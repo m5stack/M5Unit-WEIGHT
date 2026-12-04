@@ -75,13 +75,19 @@ TEST_F(TestWeightI2C, CheckConfig)
     EXPECT_EQ(ema, 56);
     EXPECT_EQ(unit->interval(), 78);
     EXPECT_TRUE(unit->inPeriodic());
+    {
+        auto r = collect_periodic_measurements(unit.get(), 1);
+        EXPECT_FALSE(r.timed_out);
+        EXPECT_FALSE(unit->empty());
+        EXPECT_TRUE(std::isfinite(unit->weight()));  // Float mode sample
+    }
 
     // begin can be called again while measuring, and applies the new mode
     cfg.mode = Mode::Int;
     unit->config(cfg);
     EXPECT_TRUE(unit->begin());
+    EXPECT_TRUE(unit->empty());  // begin() drops the samples of the previous begin
     {
-        unit->flush();  // Drop samples measured in Float mode before checking Int mode
         auto r = collect_periodic_measurements(unit.get(), 1);
         EXPECT_FALSE(r.timed_out);
         EXPECT_FALSE(std::isfinite(unit->weight()));
@@ -241,12 +247,13 @@ TEST_F(TestWeightI2C, Periodic)
 
         uint32_t cnt{4};
         while (unit->available() && cnt--) {
+            const auto& d = unit->oldest();
             if (m == Mode::Float) {
-                EXPECT_TRUE(std::isfinite(unit->weight()));
-                EXPECT_EQ(unit->iweight(), std::numeric_limits<int32_t>::min());
+                EXPECT_TRUE(std::isfinite(d.weight()));
+                EXPECT_EQ(d.iweight(), std::numeric_limits<int32_t>::min());
             } else {
-                EXPECT_FALSE(std::isfinite(unit->weight()));
-                EXPECT_NE(unit->iweight(), std::numeric_limits<int32_t>::min());
+                EXPECT_FALSE(std::isfinite(d.weight()));
+                EXPECT_NE(d.iweight(), std::numeric_limits<int32_t>::min());
             }
             unit->discard();
             EXPECT_FALSE(unit->empty());

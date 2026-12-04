@@ -163,9 +163,9 @@ void update_led(const float weight)
     const uint8_t b   = static_cast<uint8_t>((c & 0xFF) * level);
     static uint32_t last{0xFFFFFFFFU};  // Not a valid RGB, so the first call always writes
     const uint32_t rgb = (static_cast<uint32_t>(r) << 16) | (static_cast<uint32_t>(g) << 8) | b;
-    if (rgb != last) {  // Write only when the color changes
+    // Write only when the color changes; retried next time if the write fails
+    if (rgb != last && mini_scales.writeLEDColor(r, g, b)) {
         last = rgb;
-        mini_scales.writeLEDColor(r, g, b);
     }
 }
 
@@ -192,6 +192,11 @@ void setup()
         M5_LOGE("Failed to add");
         m5::unit::wiring::failStop();
     }
+    // Run the hub at the lowest clock of the units behind it
+    auto hcfg = hub.component_config();
+    hcfg.clock =
+        std::min(hcfg.clock, std::min(weight_i2c.component_config().clock, mini_scales.component_config().clock));
+    hub.component_config(hcfg);
 
     // The hub is the I2C device on the port
     // NessoN1 -> SoftwareI2C on GROVE, NanoC6/NanoH2 -> M5.Ex_I2C, others -> Wire

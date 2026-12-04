@@ -1,0 +1,10 @@
+## Dependencies for the ESP-IDF build of the UnitWeight PlotToSerial example.
+## - M5Unit-WEIGHT is taken from the local checkout (path) so the example builds against the
+##   library in this repo. M5UnitUnified (and its transitive deps M5HAL / M5Utility) are pulled in via
+##   M5Unit-WEIGHT's own idf_component.yml (git main until the ESP Component Registry publish).
+## - M5Unified >=0.3.1 pulls M5GFX >=0.3.1, which has the ESP32-C5 / C6 / P4 LP I2C fixes.
+dependencies:
+  idf: ">=5.1"
+  m5stack/M5Unit-WEIGHT:
+    path: "../../../../.."
+  m5stack/M5Unified: ">=0.3.1"

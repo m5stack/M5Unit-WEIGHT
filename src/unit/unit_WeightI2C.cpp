@@ -36,8 +36,11 @@ bool UnitWeightI2C::begin()
 
     // Restart from idle so that begin() can be called again while measuring
     stop_periodic_measurement();
+    // Drop the samples of the previous begin
+    _data->clear();
+    _updated = false;
 
-    // WeightI2C/MiniScales use HX711. Wait for power-up/reset settling (RATE=0: up to about 400ms)
+    // WeightI2C/MiniScales use HX711. Wait for power-up/reset settling (RATE=0: typ 400 ms)
     // so the first weight readings are stable.
     m5::utility::delay(400);
 
